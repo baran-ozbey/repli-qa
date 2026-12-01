@@ -109,13 +109,15 @@ Detaylar için [`eval_report.md`](eval_report.md) dosyasına bakın (`python ode
 # AI Ajan Beyanı
 
 1. **Hangi işlemlerde AI ajanı kullanıldı?**  
-   - `SPEC.md`, katalog yapısı (`src/clips/catalog.json`), 3 aşamalı Hibrit Yönlendirici (`src/preprocessing/`, `src/llm/`, `src/fallback/`, `src/validator/`, `src/router/`), HTTP sunucusu (`src/server.js`), Dark Cybersecurity arayüzü (`public/`), yerel WebM/WAV medya üreticisi (`src/clips/generate_media.py`), otomatik testler (`tests/`) ve `evaluate.py` dosyalarının ilk kurulumu ve uygulanmasında Google Antigravity ajanı kullanıldı.
+   - `SPEC.md`, katalog yapısı (`src/clips/catalog.json`), 3 aşamalı Hibrit Yönlendirici (`src/preprocessing/`, `src/llm/`, `src/fallback/`, `src/validator/`, `src/router/`), HTTP sunucusu (`src/server.js`), Dark Cybersecurity arayüzü (`public/`), yerel WebM/WAV medya üreticisi (`src/clips/generate_media.py`), otomatik testler (`tests/`) ve `evaluate.py` dosyalarının geliştirilmesinde Google Antigravity ajanı kullanıldı.
 2. **Hangi kodları ajan oluşturdu?**  
-   - `odev/241478079-siber-acil/` altındaki kaynak kodlar, 13 klip + 1 bekleme döngüsü medya dosyaları, 27 soruluk `tests/golden_eval.json`, `node --test` ve `pytest` test paketleri ile `eval_report.md` ajan tarafından üretilip otomatik testlerden geçirildi.
-3. **Hangi hatalar insan tarafından kontrol edildi? *(Geliştirici tarafından tamamlanacak açık kontrol)***  
-   - `[ ]` OpenRouter gerçek API anahtarı ile canlı `qwen/qwen-2.5-7b-instruct:free` vs ikincil model karşılaştırmasının (`evaluate.py --live-diff`) geliştirici tarafından doğrulanması.  
-   - `[ ]` Ön-katman anahtar kelime ağırlıkları ve fallback eşiklerinin (`ROUTER_CONFIDENCE_THRESHOLD=0.60`) geliştirici tarafından gözden geçirilmesi.
-4. **Hangi testler manuel doğrulandı? *(Geliştirici tarafından tamamlanacak açık kontrol)***  
-   - `[x]` Otomatik headless Chrome + CDP üzerinden canlı arayüz (`http://127.0.0.1:3042`) ve mobil responsive görünüm yakalanıp `public/assets/demo-video.webm` (68 sn) olarak kaydedildi; sesli/etkileşimli son kullanıcı tarayıcı testi geliştirici tarafından ayrıca doğrulanabilir.
-5. **Hangi kararlar geliştirici tarafından verildi? *(Geliştirici tarafından tamamlanacak açık beyan)***  
-   - `[ ]` Siber güvenlik acil servisi konsepti, 12 eğitim kategorisinin kapsamı, öğrenci klasör adı (`241478079-siber-acil`) ve PR öncesi son onay kararları geliştirici tarafından belirlenecek/onaylanacaktır.
+   - `odev/241478079-siber-acil/` altındaki kaynak kodlar, 13 klip + 1 bekleme döngüsü medya dosyaları, 27 soruluk `tests/golden_eval.json`, `node --test` ve `pytest` test paketleri, `eval_report.md` ve 68 saniyelik `public/assets/demo-video.webm` yürüyüş kaydı ajan tarafından üretildi.
+3. **Yakalanan ve düzeltilen hatalar:**  
+   - Başlangıçtaki örnek klasör adı (`220101042-hackertubes`), geliştiricinin kendi numarasıyla `241478079-siber-acil` olarak değiştirilip tüm referanslar güncellendi.  
+   - `"Linux sunucumda SSH bağlantısı başarısız oluyor."` sorgusunun `linux` ağırlığı yüzünden `ssh-001` yerine `linux-001`'e yönlenmesi testlerde yakalanıp ön-katman puanlaması (`src/preprocessing/index.js`) düzeltildi.  
+   - Canlı tarayıcı denemesinde `<video>` otomatik oynatma kısıtı (`el.video.muted = true` + ayrı `<audio>` senkronu) ve 430px mobil ekrandaki yan menü taşması (`.sidebar { min-width: 0 }`) yakalanıp giderildi.  
+   - `evaluate.py` ve `pytest` içindeki timeout/API hata testlerinin ağ hatasıyla (`fetch failed`) yanlış pozitif geçmesini önlemek için `reason` alanında gerçek zaman aşımı ve `HTTP 502` doğrulaması eklendi.
+4. **Doğrulanan testler ve kontroller:**  
+   - `node --test` (15/15), `pytest` (13/13), `evaluate.py` (%92.59 Top-1, %100.0 Fallback/Şema/Timeout, 8.52 ms p95) ve `evaluate_pr.py` (100/100) çıktıları doğrulandı; yerel sunucu (`http://127.0.0.1:3042`) çalıştırıldı ve canlı tarayıcı akışı kaydedildi. *(Not: Gerçek `OPENROUTER_API_KEY` sağlanmadığından Differential Eval yerel mock harness ile raporlanmıştır.)*
+5. **Geliştirici tarafından verilen kararlar:**  
+   - Öğrenci numarası (`241478079`), proje kod adı (`siber-acil`), Yol B kapsamında 12 özgün siber güvenlik klibi + bekleme döngüsü üretilmesi, demo videosunun eklenmesi ve `baran-ozbey/repli-qa` fork'u üzerinden PR #5 açılması geliştirici tarafından onaylandı.
