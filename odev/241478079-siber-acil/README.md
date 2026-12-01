@@ -89,7 +89,7 @@ Yönlendirici çıktısı yalnızca aşağıdaki 5 alanı içerir; ekstra alan k
 
 ## Demo Video
 
-- **60–90 sn Demo Video Bağlantısı:** [Demo Video — 68 sn Canlı Arayüz & Test Özeti (WebM)](public/assets/demo-video.webm) *(Yerel VP8 `.webm` yürüyüş kaydı; harici YouTube/Drive linki istenirse ayrıca eklenebilir)*
+- **60–90 sn Demo Video Bağlantısı:** [Demo Video — 60 sn Canlı Arayüz & Test Özeti (WebM)](public/assets/demo-video.webm) *(1280×720 gerçek zamanlı canlı tarayıcı akışı + test/eval özeti; harici YouTube/Drive linki istenirse ayrıca eklenebilir)*
 
 ---
 
@@ -111,7 +111,7 @@ Detaylar için [`eval_report.md`](eval_report.md) dosyasına bakın (`python ode
 1. **Hangi işlemlerde AI ajanı kullanıldı?**  
    - `SPEC.md`, katalog yapısı (`src/clips/catalog.json`), 3 aşamalı Hibrit Yönlendirici (`src/preprocessing/`, `src/llm/`, `src/fallback/`, `src/validator/`, `src/router/`), HTTP sunucusu (`src/server.js`), Dark Cybersecurity arayüzü (`public/`), yerel WebM/WAV medya üreticisi (`src/clips/generate_media.py`), otomatik testler (`tests/`) ve `evaluate.py` dosyalarının geliştirilmesinde Google Antigravity ajanı kullanıldı.
 2. **Hangi kodları ajan oluşturdu?**  
-   - `odev/241478079-siber-acil/` altındaki kaynak kodlar, 13 klip + 1 bekleme döngüsü medya dosyaları, 27 soruluk `tests/golden_eval.json`, `node --test` ve `pytest` test paketleri, `eval_report.md` ve 68 saniyelik `public/assets/demo-video.webm` yürüyüş kaydı ajan tarafından üretildi.
+   - `odev/241478079-siber-acil/` altındaki kaynak kodlar, 13 klip + 1 bekleme döngüsü medya dosyaları, 27 soruluk `tests/golden_eval.json`, `node --test` ve `pytest` test paketleri, `eval_report.md` ve 60 saniyelik `public/assets/demo-video.webm` canlı tarayıcı kaydı ajan tarafından üretildi.
 3. **Yakalanan ve düzeltilen hatalar:**  
    - Başlangıçtaki örnek klasör adı (`220101042-hackertubes`), geliştiricinin kendi numarasıyla `241478079-siber-acil` olarak değiştirilip tüm referanslar güncellendi.  
    - `"Linux sunucumda SSH bağlantısı başarısız oluyor."` sorgusunun `linux` ağırlığı yüzünden `ssh-001` yerine `linux-001`'e yönlenmesi testlerde yakalanıp ön-katman puanlaması (`src/preprocessing/index.js`) düzeltildi.  
